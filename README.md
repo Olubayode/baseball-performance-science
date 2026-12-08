@@ -5,7 +5,7 @@ Ebenezer Olubayode · Sports biomechanics and player development
 
 A coach sees a pitcher lean farther toward the glove side late in the season. A performance scientist sees fastball velocity improve on some game days. This project gives each observation a testable question: **where in the delivery did the movement change, and which measurements tracked faster fastballs?**
 
-[Interactive explorer source](docs/index.html) · [Original notebook code](analysis/original-methods.ipynb) · [Python benchmark runner](analysis/run_study.py) · [Video walkthrough](#video-walkthrough)
+[Open the interactive explorer](https://olubayode.github.io/baseball-performance-science/) · [Original notebook code](analysis/original-methods.ipynb) · [Python benchmark runner](analysis/run_study.py) · [Video walkthrough](#video-walkthrough)
 
 ## Who can use it?
 
@@ -72,7 +72,7 @@ For the cell-by-cell exploratory analysis, install `analysis/notebook-requiremen
 
 ## Video walkthrough
 
-The interactive page reserves a [walkthrough section](docs/index.html#walkthrough). Add your recording at `docs/media/walkthrough.mp4` to activate the player on GitHub Pages. Suggested sequence: inspect a dataset, compare two starts, read the release window, open the CMJ–velocity results and export a coach report. A recording has not yet been supplied.
+The interactive page reserves a [walkthrough section](https://olubayode.github.io/baseball-performance-science/#walkthrough). Add your recording at `docs/media/walkthrough.mp4` on main and publish it as `media/walkthrough.mp4` on gh-pages. The player appears once the file loads. Suggested sequence: inspect a dataset, compare two starts, read the release window, open the CMJ–velocity results and export a coach report. A recording has not yet been supplied.
 
 ## Explore the project
 
@@ -162,9 +162,9 @@ The prototype accepts CSV and XLSX. Current per-file limits are 128 MB, one mill
 
 The two cases derive from Ebenezer Olubayode’s longitudinal pitching biomechanics and neuromuscular–velocity projects. The private application reproduces selected outputs from the original Python notebook with a browser implementation. Case 001 uses 0–100% phase alignment and the final 5% release window. Case 002 uses daily fastball means, exact-date matching, Pearson correlations and OLS mechanics models with HC3 standard errors. The public repository distributes aggregate examples and presentation code. Raw professional records and unpublished manuscripts remain private.
 
-## Deploy on GitHub Pages
+## Publish updates
 
-Create a repository named baseball-performance-science. Upload the contents of this directory, preserving docs/. Under Settings → Pages → Build and deployment choose Deploy from a branch, main and /docs, then Save. GitHub displays the published URL after deployment. No dependencies, tokens or build step are required.
+The public explorer is served from the root of the gh-pages branch. Edit the source under docs/ on main, then publish its contents to gh-pages. Local analysis outputs and raw data belong outside the published tree.
 
 ## Verification
 
