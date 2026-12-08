@@ -47,6 +47,16 @@ The retained window maps to 0–100% by frame position. At each rounded integer 
 
 **How to read Block–Separation.** The x-axis standardizes lead-knee velocity within the start. The y-axis standardizes pelvis peak phase minus trunk peak phase. Q3 (negative x, nonnegative y) contained 35% of pitches in Start 1 and 42% in Start 2. These coordinates describe a pitch’s standing within its session. They do not measure hip–shoulder separation angle.
 
+### Block–Separation maps by start
+
+Each point is one pitch. Rightward means a higher lead-knee velocity near release relative to that start. Upward means a higher standardized pelvis-minus-trunk peak-phase score. The zero lines mark the session means.
+
+| Start 1 · 20 pitches | Start 2 · 26 pitches |
+|---|---|
+| ![Start 1 Block–Separation scatterplot](docs/figures/original/cell-73-0.png) | ![Start 2 Block–Separation scatterplot](docs/figures/original/cell-73-1.png) |
+
+[View all original figures, including the phase overlays, data-quality heatmaps and velocity-model plots](https://olubayode.github.io/baseball-performance-science/#original-figures).
+
 ## Scenario 2 · Which measurements tracked faster fastballs?
 
 The workflow keeps two-seam and four-seam fastballs, averages numeric pitch measurements by game date and pairs those means with jump tests on the exact calendar date. It retains 510 fastballs over 48 game dates. Of 42 jump-test dates, 16 matched a game. The mechanics models use game dates; the jump correlations use dates complete for the five jump measures. Twelve repeated within-date pitch identifiers are retained under the original method. Check their provenance before changing that rule.
