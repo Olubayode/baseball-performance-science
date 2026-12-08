@@ -1,4 +1,14 @@
-# Longitudinal Assessment of Biomechanical Sequencing, Fastball Performance, and Injury-Risk Indicators in Professional Baseball Pitchers
+# Baseball Performance Science & Player Development Platform
+
+**Understand the Movement. Develop the Athlete.**
+
+Explore pitching mechanics, monitor performance, and follow player development across testing sessions.
+
+[Open the project platform (owner access)](https://baseball-performance-science-ebenezer.blondmoon15.chatgpt.site/) · [Explore the public research figures](https://olubayode.github.io/baseball-performance-science/#original-figures)
+
+## Research foundation
+
+*Longitudinal Assessment of Biomechanical Sequencing, Fastball Performance, and Injury-Risk Indicators in Professional Baseball Pitchers*
 
 **Ebenezer Olubayode** · Applied baseball biomechanics and player development
 
