@@ -1,20 +1,21 @@
-# Baseball Performance Science & Player Development Platform
+# Longitudinal Assessment of Biomechanical Sequencing, Fastball Performance, and Injury-Risk Indicators in Professional Baseball Pitchers
 
-**Understand the Movement. Develop the Athlete.**  
-Ebenezer Olubayode · Sports biomechanics and player development
+**Ebenezer Olubayode** · Applied baseball biomechanics and player development
 
-A coach sees a pitcher lean farther toward the glove side late in the season. A performance scientist sees fastball velocity improve on some game days. This project gives each observation a testable question: **where in the delivery did the movement change, and which measurements tracked faster fastballs?**
+**Related study:** *Biomechanical and Neuromuscular Correlates of In-Season Fastball Velocity Gains in Professional Pitchers.*
 
-[Open the interactive explorer](https://olubayode.github.io/baseball-performance-science/) · [Original notebook code](analysis/original-methods.ipynb) · [Python benchmark runner](analysis/run_study.py) · [Video walkthrough](#video-walkthrough)
+## Research overview
 
-## Who can use it?
+What changes in a delivery when a pitcher works on fastball quality? And when fastballs are faster on some game days, which measurements on the mound and in the jump lab track that difference? I examined these questions at two time scales.
 
-| Reader | Decision the analysis supports |
-|---|---|
-| Pitching coach | Select a delivery phase and pitches to revisit on synchronized video. Check whether a mechanical change accompanies the intended ball-flight outcome. |
-| Strength and conditioning coach | Decide which jump measures deserve repeat testing alongside game-day speed. |
-| Performance scientist or analyst | Inspect the event definitions, measurement units, inclusion rules, effective sample sizes and models. Reproduce the analysis with authorized inputs. |
-| Athlete or parent | Discuss what changed relative to the athlete’s own history and what the next assessment can clarify. The professional samples supply case examples rather than youth targets. |
+| Research question | Study design | Principal finding |
+|---|---|---|
+| Where did the delivery change between starts? | Compare 20 early-start pitches with 26 late-start pitches on a common foot-contact-to-release scale. | In the final 5% of the delivery, average glove-side lean increased by 3.41° and lead-knee velocity became 51.25°/s more negative. |
+| Which characteristics accompanied faster fastballs? | Compare daily means across 48 game dates, then link 16 same-day jump tests to mean fastball speed. | Peak pelvis rotation speed had the largest absolute mechanics correlation with velocity (*r* = 0.281). Among jump measures, force at zero velocity tracked speed most closely (*r* = 0.476). |
+
+The first result identifies a specific release pattern a coach can review on video. The second identifies a physical measurement worth following at subsequent assessments. Neither comparison directly measures arm loading or explains the cause of a velocity gain.
+
+[Explore the study figures and data](https://olubayode.github.io/baseball-performance-science/) · [Read the analysis notebook](analysis/original-methods.ipynb) · [Run the Python workflow](#run-the-analyses) · [Platform guide](PLATFORM.md)
 
 ## Data and unit of analysis
 
@@ -56,6 +57,10 @@ Peak pelvis rotation speed had the largest absolute correlation among candidate 
 
 Force at zero velocity had r = 0.476 with fastball speed on matched dates, compared with −0.109 for jump height. The notebook groups jump height using its 33rd and 66th percentiles. Mean fastball speed in the Down, Flat and Up bands was 96.50, 96.82 and 96.03 mph. Those groups describe test levels. They do not track three consecutive stages of a season. A force-to-hip-rotation pathway remains a question for subsequent testing.
 
+## Interpretation and limits
+
+The start comparison describes two outings. Differences in pitch mix, intent and capture conditions can affect their comparison. The season models explained about 8–9% of observed daily speed variation. Only 16 dates contributed to the jump correlations, so the estimates can be sensitive to individual testing days. A useful follow-up is to repeat the same jump protocol and compare subsequent readings with pitch-matched radar and video.
+
 ## Run the analyses
 
 Use Python 3 with the four authorized CSVs in `private-data/`. From the repository root:
@@ -74,98 +79,6 @@ For the cell-by-cell exploratory analysis, install `analysis/notebook-requiremen
 
 The interactive page reserves a [walkthrough section](https://olubayode.github.io/baseball-performance-science/#walkthrough). Add your recording at `docs/media/walkthrough.mp4` on main and publish it as `media/walkthrough.mp4` on gh-pages. The player appears once the file loads. Suggested sequence: inspect a dataset, compare two starts, read the release window, open the CMJ–velocity results and export a coach report. A recording has not yet been supplied.
 
-## Explore the project
+## Public research materials
 
-Open docs/index.html in a browser. Select either scenario, change the measurement and expand the data table. All charts work offline. docs/aggregates.json contains the same rounded summary data embedded in the HTML.
-
-## Data contract and intended use
-
-For a start comparison, bring one row per motion-capture frame with athlete and session identity, pitch ID, frame order, foot-contact and release events, time relative to maximum hand velocity and the channels of interest. For season analysis, bring one row per pitch with game date, pitch type, ball speed and unit, plus any discrete mechanics. Pair it with one protocol-defined jump summary per athlete and test date. Match athlete IDs and verify units. Keep rows without a matching date visible in the data-quality review.
-
-The prototype accepts CSV and XLSX. Current per-file limits are 128 MB, one million data rows, 16,384 columns and eight million populated cells per sheet. These limits apply together. Public demo visitors can explore the summaries. Role-based team and guardian accounts require additional deployment work.
-
-## Modules
-
-### Home
-
-**Who is this for?** Coaches and analysts can start with a development question. Parents and athletes can start with the plain-language explanation of a result.
-
-### Upload and Analyze
-
-**Can we use our own data?** Import a CSV or XLSX table. Confirm the athlete, session, mapped columns, units and coordinate conventions. Check missing values and duplicates before interpreting results.
-
-### Player Dashboard
-
-**What was measured today?** Select the athlete, session, pitch type and available variable. Review the observations and graph together to spot missing readings or an unusual session.
-
-### Athlete Profiles
-
-**How can staff review an athlete’s testing history?** Open a player profile to review available sessions and choose a baseline for the next assessment.
-
-### Team Dashboard
-
-**How can staff review a roster?** Inspect imported team and athlete records, filter the active dataset and open compatible sessions for comparison. Compare like pitch types and testing protocols.
-
-### Pitching Biomechanics Lab
-
-**When do the hips and trunk reach peak rotational speed?** Use event-labelled frame data to align foot contact at 0% and release at 100%. Review mean movement curves and the release window specified by the research method.
-
-### Block–Separation Analysis
-
-**How do front-leg behavior and rotation timing vary across pitches?** Inspect lead-knee velocity near release alongside pelvis–trunk peak timing. Quadrants describe relative positions within the research framework. Youth performance standards would require separate validation.
-
-### Compare Pitchers
-
-**What changed between starts?** Choose a reference and comparison, confirm comparable measurements, and overlay the curves. Within-athlete comparisons describe development. Between-athlete differences need each player’s own baseline for context.
-
-### Fastball Velocity
-
-**Which game days were faster?** Use one row per pitch with date, type and measured velocity. The season analysis averages two-seam and four-seam fastballs by game date.
-
-### Neuromuscular Performance
-
-**What does the jump test capture?** Import dated jump summaries with compatible definitions. Available metrics include jump height, modified reactive strength index, relative power, concentric impulse and force at zero velocity. Raw force traces require a verified processing pipeline.
-
-### CMJ–Velocity Analysis
-
-**Do better jump-test days coincide with faster fastballs?** Pair the same athlete’s pitching and jump files on exact calendar dates. Inspect the number of matched days, correlations, jump-height bands and available mechanics models.
-
-### Longitudinal Development
-
-**Does a change persist?** Compare repeat assessments with compatible units, protocols and pitch mix. A first-to-last difference describes endpoints. More sessions are needed to judge the path between them.
-
-### Coach’s Corner
-
-**What should we do at the next bullpen?** Review a measurable change, match representative pitches to video and ball flight, then decide which cue or measurement to revisit.
-
-### Parent’s Guide
-
-**How do I explain this to a family?** Use the same athlete results in everyday language. Discuss what changed, what the coach is monitoring and how comparable future tests will help.
-
-### Reports and Downloads
-
-**Can we take the findings into a player meeting?** Select the session, available baseline, player-plan goal and audience. Print or save a PDF and export available results.
-
-### Research and Evidence
-
-**How was the method checked?** The private prototype was benchmarked against original Python results for the two starts and linked season analysis. Source identities, inclusion rules, date matches and calculation limits matter when applying it elsewhere.
-
-### About the Researcher
-
-**Who built it?** Ebenezer Olubayode developed the platform from his baseball biomechanics and neuromuscular performance research.
-
-### Account and Data Management
-
-**Where do player records go?** The analytical workspace is currently owner-private. Imported records live in its browser tab. Team accounts, durable records and guardian-specific access are production requirements. This public walkthrough uses aggregate results only.
-
-## Methods and provenance
-
-The two cases derive from Ebenezer Olubayode’s longitudinal pitching biomechanics and neuromuscular–velocity projects. The private application reproduces selected outputs from the original Python notebook with a browser implementation. Case 001 uses 0–100% phase alignment and the final 5% release window. Case 002 uses daily fastball means, exact-date matching, Pearson correlations and OLS mechanics models with HC3 standard errors. The public repository distributes aggregate examples and presentation code. Raw professional records and unpublished manuscripts remain private.
-
-## Publish updates
-
-The public explorer is served from the root of the gh-pages branch. Edit the source under docs/ on main, then publish its contents to gh-pages. Local analysis outputs and raw data belong outside the published tree.
-
-## Verification
-
-Switch between both scenarios and all seven metrics. Signed values should extend to the correct side of zero. Compare plotted values with the expandable table and docs/aggregates.json.
+The repository includes the analytical code, aggregate results, figures and interactive case explorer. Reproducing the full workflow requires authorized access to the four source CSVs. A separate [platform guide](PLATFORM.md) describes how coaches, scientists and families can use the analytical application.
